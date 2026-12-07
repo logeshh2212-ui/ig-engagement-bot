@@ -1,0 +1,94 @@
+{
+  "cookies": [
+    {
+      "name": "datr",
+      "value": "nGAWa7RruAJ4w4UEiliKdy9U",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1831188638.194976,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "ig_did",
+      "value": "DDE81C3E-B8D0-4F25-A1CE-58CEBCECBE83",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1828164638.195007,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "mid",
+      "value": "axZgnAALAAGq2BZ4qEackNpyf7DE",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1831188638.195036,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "csrftoken",
+      "value": "qKoY6kwKyiyp6Tq69eb3Urfc9eCnRz7h",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1831199701.772269,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ds_user_id",
+      "value": "10506310281",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1804415701.772421,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "sessionid",
+      "value": "10506310281%3ADrFjB5MByALlbW%3A17%3AAYkQ2wuMErNkfScqSx9x4ymdLxTIQzojUORDzd8RFA",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1828164673.960094,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "wd",
+      "value": "1365x900",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1797244499,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ps_l",
+      "value": "1",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1831190556.412415,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ps_n",
+      "value": "1",
+      "domain": ".instagram.com",
+      "path": "/",
+      "expires": 1831190556.41255,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ]
+}

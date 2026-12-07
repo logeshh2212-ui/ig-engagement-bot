@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Keep Windows Chrome profile local; GitHub Actions tracks its own Linux profile
+data/profiles/

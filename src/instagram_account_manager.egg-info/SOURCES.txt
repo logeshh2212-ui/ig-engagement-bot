@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/ig_manager/__init__.py
+src/ig_manager/browser.py
+src/ig_manager/cli.py
+src/ig_manager/config.py
+src/ig_manager/db.py
+src/instagram_account_manager.egg-info/PKG-INFO
+src/instagram_account_manager.egg-info/SOURCES.txt
+src/instagram_account_manager.egg-info/dependency_links.txt
+src/instagram_account_manager.egg-info/entry_points.txt
+src/instagram_account_manager.egg-info/requires.txt
+src/instagram_account_manager.egg-info/top_level.txt

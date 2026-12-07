@@ -1,0 +1,2 @@
+[console_scripts]
+ig-manager = ig_manager.cli:main

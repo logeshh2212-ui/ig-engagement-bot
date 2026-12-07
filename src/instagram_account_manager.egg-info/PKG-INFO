@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: instagram-account-manager
+Version: 0.1.0
+Summary: A local terminal manager for manually operating multiple Instagram business accounts.
+Requires-Python: >=3.11
+Requires-Dist: playwright<2,>=1.49

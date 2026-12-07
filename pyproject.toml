@@ -1,0 +1,16 @@
+[project]
+name = "instagram-account-manager"
+version = "0.1.0"
+description = "A local terminal manager for manually operating multiple Instagram business accounts."
+requires-python = ">=3.11"
+dependencies = ["playwright>=1.49,<2"]
+
+[project.scripts]
+ig-manager = "ig_manager.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

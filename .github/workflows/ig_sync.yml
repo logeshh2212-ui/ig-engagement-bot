@@ -1,0 +1,71 @@
+name: Instagram Cross-Engagement Sync
+
+on:
+  # Triggered instantly by Google Apps Script when Zapier adds a row
+  repository_dispatch:
+    types: [new_ig_post]
+
+  # Runs comment_watcher once every hour (~720 mins/mo out of 2,000 free mins)
+  schedule:
+    - cron: "0 * * * *"
+
+  # Allows one-click manual runs from the GitHub Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-engagement-lock
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Google Chrome and Xvfb
+        run: |
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ./google-chrome-stable_current_amd64.deb xvfb
+          rm -f google-chrome-stable_current_amd64.deb
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python packages
+        run: pip install playwright python-dotenv
+
+      - name: Create .env from GitHub Secret
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: printf "%s\n" "$ENV_FILE" > .env
+
+      - name: Restore Chrome session cookies if needed
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1365x900x24" python restore_sessions.py
+
+      - name: Run engagement sync on new post
+        if: github.event_name != 'schedule'
+        run: |
+          sleep 20
+          xvfb-run --auto-servernum --server-args="-screen 0 1365x900x24" python sync_run.py
+
+      - name: Run hourly comment watcher
+        if: github.event_name == 'schedule'
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1365x900x24" python comment_watcher.py --once
+
+      - name: Save updated SQLite DB and Linux Chrome profiles
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf data/profiles/*/Cache data/profiles/*/Code\ Cache data/profiles/*/GPUCache data/profiles/*/Crashpad
+          git add -f data/engagement.db data/profiles/
+          git diff --cached --quiet || git commit -m "chore: update engagement state [skip ci]"
+          git push
