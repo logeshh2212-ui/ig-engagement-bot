@@ -1,2 +1,3 @@
-2026/12/07-13:29:07.614 a4a Creating DB /home/runner/work/ig-engagement-bot/ig-engagement-bot/data/profiles/acc_2/Default/Local Storage/leveldb since it was missing.
-2026/12/07-13:29:07.623 a4a Reusing MANIFEST /home/runner/work/ig-engagement-bot/ig-engagement-bot/data/profiles/acc_2/Default/Local Storage/leveldb/MANIFEST-000001
+2026/12/07-13:29:46.185 c53 Reusing MANIFEST /home/runner/work/ig-engagement-bot/ig-engagement-bot/data/profiles/acc_2/Default/Local Storage/leveldb/MANIFEST-000001
+2026/12/07-13:29:46.191 c53 Recovering log #3
+2026/12/07-13:29:46.193 c53 Reusing old log /home/runner/work/ig-engagement-bot/ig-engagement-bot/data/profiles/acc_2/Default/Local Storage/leveldb/000003.log 
